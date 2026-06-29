@@ -1,0 +1,46 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Analysis Report{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Analysis Report</h1>
+
+    <div class="score-circle" style="color:
+        {% if analysis.final_score >= 75 %}#86efac
+        {% elif analysis.final_score >= 50 %}#fde68a
+        {% else %}#fca5a5{% endif %};">
+        {{ analysis.final_score }}%
+    </div>
+    <p style="text-align:center; font-weight:600; margin-top:-10px;">{{ analysis.verdict }}</p>
+
+    <hr style="border-color:#334155; margin: 24px 0;">
+
+    <table>
+        <tr><td>Overall Text Similarity (TF-IDF + Cosine)</td><td>{{ analysis.overall_text_similarity }}%</td></tr>
+        <tr><td>Skill Match Percentage</td><td>{{ analysis.skill_match_percentage }}%</td></tr>
+        <tr><td>Analyzed On</td><td>{{ analysis.created_at }}</td></tr>
+    </table>
+
+    <h3 style="margin-top:24px;">✅ Matched Skills</h3>
+    <p>
+        {% for skill in analysis.matched_skills_list %}
+            <span class="badge badge-matched">{{ skill }}</span>
+        {% empty %}<em>None</em>{% endfor %}
+    </p>
+
+    <h3>❌ Missing Skills</h3>
+    <p>
+        {% for skill in analysis.missing_skills_list %}
+            <span class="badge badge-missing">{{ skill }}</span>
+        {% empty %}<em>None - great fit!</em>{% endfor %}
+    </p>
+
+    <h3>➕ Extra Skills (not required, but you have them)</h3>
+    <p>
+        {% for skill in analysis.extra_skills_list %}
+            <span class="badge badge-extra">{{ skill }}</span>
+        {% empty %}<em>None</em>{% endfor %}
+    </p>
+
+    <a class="link-btn" href="{% url 'home' %}">← Analyze another resume</a>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Analyze Resume{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Analyze Your Resume</h1>
+    <p style="color:#94a3b8;">Upload your resume (PDF/TXT) and paste a job description. The AI engine will calculate a match score and tell you which skills are missing.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Resume File (PDF or TXT)</label>
+        {{ form.resume_file }}
+        {{ form.resume_file.errors }}
+
+        <label>Job Description</label>
+        {{ form.job_description }}
+        {{ form.job_description.errors }}
+
+        <button type="submit">🔍 Analyze Resume</button>
+    </form>
+</div>
+{% endblock %}

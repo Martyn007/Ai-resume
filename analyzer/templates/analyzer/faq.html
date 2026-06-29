@@ -1,0 +1,42 @@
+{% extends "analyzer/base.html" %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+<div class="card">
+    <h1 style="text-align:center; margin-bottom:24px;">Frequently Asked Questions</h1>
+
+    <div class="faq-list">
+        <details class="faq-item">
+            <summary>How does the resume checker use AI?</summary>
+            <p>It uses NLP (TF-IDF) to convert your resume and the job description into numeric vectors, then calculates cosine similarity to score how closely they match.</p>
+        </details>
+        <details class="faq-item">
+            <summary>How accurate are resume scanners?</summary>
+            <p>They're a guide, not a guarantee. Keyword/skill matching is reliable for screening, but human reviewers still make final hiring decisions.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Is this resume grader free?</summary>
+            <p>Yes, completely free to use.</p>
+        </details>
+        <details class="faq-item">
+            <summary>What file format is best to use?</summary>
+            <p>PDF is recommended. TXT is also supported.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Is there a free AI resume checker?</summary>
+            <p>Yes — this tool is free and open source.</p>
+        </details>
+        <details class="faq-item">
+            <summary>What is considered a good match score?</summary>
+            <p>75%+ is a strong match, 50-74% is moderate (worth reviewing), below 50% suggests the resume may need tailoring for that role.</p>
+        </details>
+    </div>
+</div>
+
+<style>
+.faq-item { border-bottom: 1px solid #334155; padding: 16px 0; }
+.faq-item summary { cursor: pointer; font-weight: 600; color: #e2e8f0; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "▾"; float: right; color: #38bdf8; }
+.faq-item p { margin-top: 10px; color: #94a3b8; font-size: 14px; }
+</style>
+{% endblock %}
